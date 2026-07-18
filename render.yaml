@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: tai-video
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: MAX_DURATION
+        value: "5400"
