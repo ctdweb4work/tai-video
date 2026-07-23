@@ -187,6 +187,20 @@ def _short_err(e: Exception) -> str:
     msg = str(e)
     msg = re.sub(r"\x1b\[[0-9;]*m", "", msg)  # bỏ mã màu ANSI
     msg = msg.replace("ERROR: ", "").strip()
+
+    low = msg.lower()
+    # Dịch các lỗi hay gặp sang tiếng Việt dễ hiểu
+    if "unsupported url" in low:
+        return ("Nền tảng này chưa được hỗ trợ (ví dụ Threads). "
+                "Hãy thử link YouTube, Facebook, Instagram hoặc TikTok.")
+    if "private" in low or "login required" in low or "log in" in low or "sign in" in low:
+        return "Video riêng tư/cần đăng nhập nên không tải được."
+    if "video unavailable" in low or "not available" in low or "removed" in low:
+        return "Video không còn tồn tại hoặc đã bị gỡ."
+    if "age" in low and "restrict" in low:
+        return "Video giới hạn độ tuổi, cần đăng nhập mới tải được."
+    if "geo" in low or "not available in your country" in low:
+        return "Video bị chặn theo khu vực địa lý."
     return msg[:200]
 
 
